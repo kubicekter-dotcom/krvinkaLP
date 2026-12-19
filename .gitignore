@@ -7,3 +7,6 @@
 *.afdesign
 *.afphoto
 tmpclaude-*
+
+# Originály fotek týmu (na web jdou jen zmenšené verze)
+/assets/img/tym/originaly/

@@ -587,6 +587,15 @@
   display: none !important;
 }
 
+/* Kdo mi pomáhá */
+.krvinka-tym { display: flex; flex-wrap: wrap; gap: 32px; }
+.krvinka-tym a { width: 200px; text-align: center; text-decoration: none; color: #333; }
+.krvinka-tym img { display: block; width: 160px; height: 160px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #b8457d; transition: transform 0.3s ease; }
+.krvinka-tym a:hover img, .krvinka-tym a:focus img { transform: scale(1.05); }
+.krvinka-tym strong { display: block; font-size: 17px; }
+.krvinka-tym a:hover strong { color: #b8457d; }
+.krvinka-tym span { display: block; font-size: 14px; color: #676767; }
+
 /* Kde mě a Krvinku můžete potkat */
 .krvinka-events {
   list-style: none;
@@ -897,6 +906,19 @@ Ve 2. ročníku soutěže Inspirativní žena, kterou pořádá nezisková organ
             </div>
                 <!-- End Připravované tituly -->
                 <!-- End Další knihy z mojí dílny -->
+                <!-- Kdo mi pomáhá -->
+                <div class="padding-top-x70"></div>
+                <h3 id="kdo-mi-pomaha">Kdo mi pomáhá</h3>
+<div class="ws-footer-separator"></div>
+                <p style="margin-bottom:24px;">Krvinka má kolem sebe partu lidí, bez kterých by to nešlo. Klikněte na fotku a seznamte se.</p>
+                <div class="krvinka-tym">
+                    <a href="parta-kolem-krvinky.html#helena-harastova">
+                        <img src="assets/img/tym/helena-harastova-nahled.jpg" width="480" height="480" alt="" loading="lazy">
+                        <strong>Helena Haraštová</strong>
+                        <span>spoluautorka knihy Detektiv Krvinka</span>
+                    </a>
+                </div>
+                <!-- End Kdo mi pomáhá -->
             </div>
         </div>                                                              
     </div>
