@@ -1,0 +1,258 @@
+/* Režim „Číst jako knížku“ pro pohádky krvinka.cz */
+
+.kn-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 30px;
+  padding: 12px 24px;
+  border: 2px solid #b8457d;
+  border-radius: 40px;
+  background: #fff;
+  color: #b8457d;
+  font: 600 15px/1 'Montserrat', sans-serif;
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+.kn-open-btn:hover,
+.kn-open-btn:focus-visible { background: #b8457d; color: #fff; transform: translateY(-1px); outline: none; }
+.kn-open-btn .fa { font-size: 18px; }
+
+html.kn-locked, html.kn-locked body { overflow: hidden !important; }
+
+.kn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, #fff 0%, rgba(255, 255, 255, 0) 62%),
+    #ffe6f1;
+  opacity: 0;
+  transition: opacity .35s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.kn-overlay.kn-visible { opacity: 1; }
+
+.kn-topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  color: #b8457d;
+  font: 700 14px/1 'Montserrat', sans-serif;
+}
+.kn-topbar-title { opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 12px; }
+
+.kn-icon-btn {
+  flex: none;
+  width: 40px; height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #b8457d;
+  box-shadow: 0 2px 10px rgba(184, 69, 125, .15);
+  font-size: 20px;
+  line-height: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .2s;
+}
+.kn-icon-btn:hover, .kn-icon-btn:focus-visible { background: #b8457d; color: #fff; outline: none; }
+.kn-icon-btn[disabled] { opacity: .25; cursor: default; }
+
+.kn-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  line-height: 48px;
+  font-size: 24px;
+}
+.kn-nav--prev { left: 14px; }
+.kn-nav--next { right: 14px; }
+
+.kn-stage { position: relative; filter: drop-shadow(0 14px 28px rgba(184, 69, 125, .16)); }
+.kn-book { margin: 0 auto; }
+
+.kn-bottombar {
+  position: absolute;
+  bottom: 12px; left: 0; right: 0;
+  text-align: center;
+  color: #b8457d;
+  font: 500 13px/1.4 'Montserrat', sans-serif;
+}
+.kn-hint { display: block; color: #8a6478; font-size: 12px; }
+
+/* ---------- stránky ---------- */
+
+.kn-page {
+  background: #fff;
+  color: #353535;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.kn-page.--left  { background: linear-gradient(to left,  rgba(184, 69, 125, .14), rgba(184, 69, 125, 0) 7%), #fff; }
+.kn-page.--right { background: linear-gradient(to right, rgba(184, 69, 125, .14), rgba(184, 69, 125, 0) 7%), #fff; }
+
+.kn-inner {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--kn-pad-y) var(--kn-pad-x);
+  display: flex;
+  flex-direction: column;
+}
+
+.kn-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: var(--kn-fs);
+  line-height: 1.62;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.kn-body p { margin: 0; text-indent: 1.4em; }
+.kn-body p.kn-first,
+.kn-body p.kn-cont { text-indent: 0; }
+.kn-body p.kn-split { text-align-last: justify; }
+.kn-body h2 + p, .kn-body .kn-chapter + p { text-indent: 0; }
+.kn-body strong { color: #b8457d; }
+
+.kn-body p.kn-dropcap::first-letter {
+  float: left;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 3.3em;
+  line-height: .9;
+  padding: .06em .1em 0 0;
+  color: #b8457d;
+}
+
+.kn-body h2 {
+  margin: .6em 0 .9em;
+  text-align: center;
+  font: 700 1.2em/1.3 'Montserrat', sans-serif;
+  color: #b8457d;
+  letter-spacing: .2px;
+}
+.kn-body h2:first-child { margin-top: .2em; }
+.kn-body h2::after {
+  content: '';
+  display: block;
+  width: 46px; height: 2px;
+  margin: .55em auto 0;
+  background: #dc9dbd;
+  border-radius: 2px;
+}
+.kn-body ul, .kn-body ol { margin: .4em 0 .6em 1.2em; padding: 0; text-align: left; }
+
+.kn-folio {
+  flex: none;
+  padding-top: 10px;
+  text-align: center;
+  font: 500 12px/1 'Montserrat', sans-serif;
+  color: #dc9dbd;
+  letter-spacing: 1px;
+}
+
+/* stránka s ilustrací */
+.kn-page--image .kn-inner { padding: var(--kn-pad-x); justify-content: center; }
+.kn-figure {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kn-figure img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(184, 69, 125, .12);
+  pointer-events: none;
+}
+
+/* obálka: bílá, ilustrace přes celou šířku, pod ní titulek */
+.kn-page--cover { background: #fff !important; color: #353535; }
+.kn-page--cover .kn-inner { padding: 0; align-items: stretch; text-align: left; }
+.kn-cover-img { flex: 0 1 auto; min-height: 0; width: 100%; aspect-ratio: 1; overflow: hidden; }
+.kn-cover-img img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.kn-cover-text {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px var(--kn-pad-x);
+}
+.kn-cover-series {
+  margin: 0 0 10px;
+  font: 600 calc(var(--kn-fs) * .68)/1 'Montserrat', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b8457d;
+}
+.kn-cover-title {
+  margin: 0 0 10px;
+  font: 700 calc(var(--kn-fs) * 1.5)/1.2 'Montserrat', sans-serif;
+  color: #353535;
+}
+.kn-cover-author { font: 500 calc(var(--kn-fs) * .8)/1.3 'Montserrat', sans-serif; color: #676767; }
+
+.kn-page--back .kn-inner { justify-content: center; align-items: center; text-align: center; }
+.kn-page--back img { width: 45%; max-width: 160px; margin: 0 auto 14px; }
+.kn-page--back p { font: 500 calc(var(--kn-fs) * .85)/1.5 'Montserrat', sans-serif; margin: 0; color: #676767; }
+
+/* titulní list a konec */
+.kn-page--title .kn-inner,
+.kn-page--end .kn-inner { justify-content: center; align-items: center; text-align: center; }
+.kn-title-ornament { font-size: calc(var(--kn-fs) * 2); color: #dc9dbd; margin-bottom: 10px; }
+.kn-title-name { font: 700 calc(var(--kn-fs) * 1.6)/1.2 'Montserrat', sans-serif; color: #b8457d; margin: 0 0 14px; }
+.kn-title-author { font: italic 400 var(--kn-fs)/1.4 'Merriweather', serif; color: #8a6478; }
+.kn-end-text { font: italic 400 calc(var(--kn-fs) * 1.15)/1.5 'Merriweather', serif; color: #353535; margin: 0 0 24px; }
+.kn-end-btn {
+  display: block;
+  width: 85%;
+  max-width: 280px;
+  margin: 0 auto 12px;
+  padding: 11px 14px;
+  border: 2px solid #dc9dbd;
+  border-radius: 30px;
+  background: #fff;
+  color: #b8457d;
+  font: 600 calc(var(--kn-fs) * .85)/1.2 'Montserrat', sans-serif;
+  cursor: pointer;
+}
+.kn-end-btn--primary { background: #b8457d; border-color: #b8457d; color: #fff; }
+
+/* měřicí prostor (neviditelný) */
+.kn-measure {
+  position: absolute;
+  left: -9999px; top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .kn-nav { display: none; }
+  .kn-topbar { height: 46px; }
+  .kn-body { text-align: left; }
+  .kn-body p.kn-split { text-align-last: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kn-overlay { transition: none; }
+}
