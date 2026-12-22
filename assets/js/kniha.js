@@ -248,7 +248,11 @@
       if (pg.kind === 'img') {
         html.push(
           '<div class="kn-page kn-page--image"><div class="kn-inner">' +
-            '<figure class="kn-figure"><img src="' + pg.src + '" alt="' + pg.alt.replace(/"/g, '&quot;') + '"></figure>' +
+            '<figure class="kn-figure"><div class="kn-figure-in">' +
+              '<span class="kn-ext kn-ext--top" style="background-image:url(&quot;' + pg.src + '&quot;)"></span>' +
+              '<span class="kn-ext kn-ext--bottom" style="background-image:url(&quot;' + pg.src + '&quot;)"></span>' +
+              '<img class="kn-art" src="' + pg.src + '" alt="' + pg.alt.replace(/"/g, '&quot;') + '">' +
+            '</div></figure>' +
             '<div class="kn-folio">' + folio + '</div>' +
           '</div></div>'
         );

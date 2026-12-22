@@ -167,23 +167,40 @@ html.kn-locked, html.kn-locked body { overflow: hidden !important; }
   letter-spacing: 1px;
 }
 
-/* stránka s ilustrací */
-.kn-page--image .kn-inner { padding: var(--kn-pad-x); justify-content: center; }
+/* stránka s ilustrací: obrázek od kraje ke kraji, nad a pod ním protažené barvy jeho okraje */
+.kn-page--image .kn-inner { padding: 0; }
 .kn-figure {
   flex: 1 1 auto;
   min-height: 0;
   margin: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  overflow: hidden;
 }
-.kn-figure img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 6px;
-  box-shadow: 0 4px 18px rgba(184, 69, 125, .12);
-  pointer-events: none;
+.kn-figure-in { position: relative; flex: none; width: 100%; }
+.kn-figure img { display: block; width: 100%; height: auto; pointer-events: none; }
+.kn-ext {
+  position: absolute;
+  left: -14%; right: -14%;
+  height: 90%;
+  background-size: 100% 3600%;
+  filter: blur(38px);
+}
+.kn-ext--top { bottom: 78%; background-position: 0 0; }
+.kn-ext--bottom { top: 78%; background-position: 0 100%; }
+.kn-figure .kn-art {
+  position: relative;
+  -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent);
+}
+.kn-page--image .kn-folio {
+  position: absolute;
+  left: 50%; bottom: 14px;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .8);
+  color: #b8457d;
 }
 
 /* obálka: bílá, ilustrace přes celou šířku, pod ní titulek */
