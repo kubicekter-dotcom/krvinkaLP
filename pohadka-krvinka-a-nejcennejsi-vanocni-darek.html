@@ -483,6 +483,10 @@
             margin-right: 5px;
             color: #b8457d;
           }
+            .pdf-download-btn { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 30px; padding: 12px 24px; border: 2px solid #b8457d; border-radius: 40px; background: #b8457d; color: #fff; font: 600 15px/1 'Montserrat', sans-serif; letter-spacing: .3px; text-decoration: none; transition: background .2s, border-color .2s; }
+            .pdf-download-btn:hover, .pdf-download-btn:focus { background: #a03d70; border-color: #a03d70; color: #fff; text-decoration: none; }
+            .pdf-download-btn .fa { font-size: 18px; }
+            .kn-open-btn { margin-right: 12px; }
         </style>
     
     <script src="assets/js/cookie-consent.js"></script>
@@ -619,6 +623,9 @@
                     <div class="blog-featured-image">
                         <img src="assets/img/Poh%C3%A1dky%20z%20krevn%C3%ADho%20%C5%99e%C4%8Di%C5%A1t%C4%9B/10_vanocni-darek/vanocni-darek-titulni.jpg" class="img-responsive" alt="Krvinka a nejcennější vánoční dárek - titulní ilustrace pohádky">
                     </div>
+
+                    <!-- PDF ke stažení (tlačítko „Číst jako knížku“ se vkládá před něj skriptem kniha.js) -->
+                    <a href="assets/downloads/krvinka-a-nejcennejsi-vanocni-darek.pdf" class="pdf-download-btn" download><i class="fa fa-download" aria-hidden="true"></i> Stáhnout v PDF</a>
 
                     <!-- Article Content -->
                     <div class="blog-content">
