@@ -560,6 +560,18 @@
           .blog-content a.btn-krvinka:hover { background: #a03d70; color: #fff; text-decoration: none; }
           .blog-faq dt { font-weight: 600; margin-top: 15px; }
           .blog-faq dd { margin: 4px 0 0; }
+          /* Poskakující Krvinka */
+          .krvinka-skace-box { display: flex; align-items: center; gap: 24px; }
+          .krvinka-skace { flex: 0 0 120px; padding-top: 10px; }
+          .blog-content .krvinka-skace img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; transform-origin: 50% 100%; animation: krvinka-hop 1.5s ease-in-out infinite; }
+          @keyframes krvinka-hop {
+            0%, 100% { transform: translateY(0) scale(1.04, .95); }
+            45% { transform: translateY(-10px) scale(.98, 1.02); }
+            60% { transform: translateY(-9px) scale(.99, 1.01); }
+          }
+          @media (max-width: 600px) { .krvinka-skace-box { flex-direction: column; gap: 12px; } .krvinka-skace { flex-basis: auto; width: 110px; } }
+          @media (prefers-reduced-motion: reduce) { .blog-content .krvinka-skace img { animation: none; } }
+
           /* Materiály ke stažení za kontakt */
           .ns-mat { background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(184,69,125,.14); padding: 28px; margin: 32px 0 40px; }
           .ns-mat .ns-mat-title { margin: 0 0 12px; font-size: 24px; line-height: 1.3; }
@@ -736,7 +748,8 @@
                         <figcaption class="blog-gallery-caption" style="margin-top:8px;">Centrála a kurýři na stránce z gamebooku</figcaption>
                         </figure>
                         <p>Podle toho, co řídí, má celá firma ještě dvě oddělení. <strong>Somatická nervová soustava</strong> ovládá kosterní svaly, tedy hlavně pohyby, o kterých rozhodujete sami: zvednout ruku, udělat krok, mrknout na kamaráda. <strong>Autonomní (vegetativní) soustava</strong> pracuje na autopilota. Hlídá srdce, trávení, pocení i zornice a na váš názor se neptá. Když se leknete, vyhlásí poplach: srdce zrychlí, zornice se rozšíří a trávení počká. Až je po všem, tělo zase zklidní.</p>
-                        <div class="blog-krvinka-voice">
+                        <div class="blog-krvinka-voice krvinka-skace-box">
+                        <div class="krvinka-skace" aria-hidden="true"><img src="assets/img/nervova-soustava-clanek/krvinka-skace.webp" width="360" height="285" alt="" loading="lazy"></div>
                         <p style="margin:0;"><strong>Ahoj, tady Krvinka!</strong> Když jsem poprvé vplula do mozku, nevěřila jsem vlastním očím. Mozek váží jen asi 2 % těla, ale spolyká až 20 % všeho kyslíku! My krvinky tam jezdíme s nákladem pořád dokola, protože neurony pracují nonstop, i když vy zrovna spíte. Jak jsem zašla na návštěvu za svým starým kamarádem, hladovým neuronem, se dočtete v pohádce <a href="pohadka-krvinka-a-kyslikovy-zrout-neuron.html">Krvinka a kyslíkový žrout neuron</a>.</p>
                         </div>
                         <h2>Neuron: pošťák s metrovou rukou</h2>
