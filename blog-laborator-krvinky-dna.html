@@ -402,6 +402,19 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
           }
 
+          .blog-krvinka-voice { margin: 25px 0; padding: 18px 24px; border-radius: 8px; background: rgba(184, 69, 125, 0.08); }
+          /* Poskakující Krvinka */
+          .krvinka-skace-box { display: flex; align-items: center; gap: 24px; }
+          .krvinka-skace { flex: 0 0 120px; padding-top: 10px; }
+          .blog-content .krvinka-skace img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; transform-origin: 50% 100%; animation: krvinka-hop 1.5s ease-in-out infinite; }
+          @keyframes krvinka-hop {
+            0%, 100% { transform: translateY(0) scale(1.04, .95); }
+            45% { transform: translateY(-10px) scale(.98, 1.02); }
+            60% { transform: translateY(-9px) scale(.99, 1.01); }
+          }
+          @media (max-width: 600px) { .krvinka-skace-box { flex-direction: column; gap: 12px; } .krvinka-skace { flex-basis: auto; width: 110px; } }
+          @media (prefers-reduced-motion: reduce) { .blog-content .krvinka-skace img { animation: none; } }
+
           .blog-tags {
             margin-top: 40px;
             padding-top: 30px;
@@ -725,7 +738,10 @@
 
                     <!-- Article Content -->
                     <div class="blog-content">
-                        <p>Ahoj, tady Krvinka. Dneska si ukážeme, jak lze doma "vytáhnout" DNA z buněk. Uvidíte ji vlastníma očima jako bílé chuchvalce.</p>
+                        <div class="blog-krvinka-voice krvinka-skace-box">
+                            <div class="krvinka-skace" aria-hidden="true"><img src="assets/img/nervova-soustava-clanek/krvinka-skace.webp" width="360" height="285" alt="" loading="lazy"></div>
+                            <p style="margin:0;"><strong>Ahoj, tady Krvinka!</strong> Dneska si ukážeme, jak lze doma "vytáhnout" DNA z buněk. Uvidíte ji vlastníma očima jako bílé chuchvalce.</p>
+                        </div>
 
                         <h2>Co je DNA a proč je důležitá?</h2>
 

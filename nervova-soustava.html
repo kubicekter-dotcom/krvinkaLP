@@ -572,6 +572,15 @@
           @media (max-width: 600px) { .krvinka-skace-box { flex-direction: column; gap: 12px; } .krvinka-skace { flex-basis: auto; width: 110px; } }
           @media (prefers-reduced-motion: reduce) { .blog-content .krvinka-skace img { animation: none; } }
 
+          /* Test s náhledem vedle otázek */
+          .ns-test-nahled { max-width: 220px; margin: 10px auto 25px; }
+          .ns-test > ol { margin-bottom: 25px; }
+          @media (min-width: 992px) {
+            .ns-test { display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 28px; }
+            .ns-test > ol { flex: 1 1 0; min-width: 0; }
+            .ns-test-nahled { flex: 0 0 250px; max-width: none; margin: 4px 0 0; position: sticky; top: 100px; }
+          }
+
           /* Materiály ke stažení za kontakt */
           .ns-mat { background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(184,69,125,.14); padding: 28px; margin: 32px 0 40px; }
           .ns-mat .ns-mat-title { margin: 0 0 12px; font-size: 24px; line-height: 1.3; }
@@ -781,7 +790,8 @@
                         <figcaption class="blog-gallery-caption" style="margin-top:8px;">Části mozku na stránce z gamebooku</figcaption>
                         </figure>
                         <p>V podrobnějších učebnicích najdete ještě <strong>Varolův most</strong>, který leží mezi prodlouženou míchou a středním mozkem.</p>
-                        <div class="blog-krvinka-voice">
+                        <div class="blog-krvinka-voice krvinka-skace-box">
+                        <div class="krvinka-skace" aria-hidden="true"><img src="assets/img/nervova-soustava-clanek/krvinka-skace.webp" width="360" height="285" alt="" loading="lazy"></div>
                         <p style="margin:0;"><strong>Krvinka se ptá:</strong> Taky máte v zimě ledové prsty? To je práce hypotalamu! Když je venku mráz, pošle po autonomních nervech pokyn zúžit cévy v rukou, aby teplo zůstalo uvnitř těla. My krvinky pak do prstů skoro neprojedeme. Jak jsme s Hemou narazily na zavřenou cestu, najdete v pohádce <a href="pohadka-proc-mam-v-zime-ledove-ruce.html">Proč mám v zimě ledové ruce?</a>.</p>
                         </div>
                         <h2>Mícha a reflexy: když není čas ptát se šéfa</h2>
@@ -807,8 +817,9 @@
                         <h2>Test: kolik toho vaše centrála zvládla?</h2>
                         <p>Deset otázek na konec hodiny nebo na opakování. Můžete je promítnout, řešení je pod nimi.</p>
                         <p>Test k vytištění najdete i v pracovním listu, <a href="#ke-stazeni">který si můžete nechat poslat</a>.</p>
-                        <figure style="margin:10px 0 25px;">
-                        <a href="#ke-stazeni"><img src="assets/img/nervova-soustava-clanek/ukazka-pracovni-list-test.webp" width="640" height="906" alt="Náhled testu o nervové soustavě k vytištění, deset otázek" loading="lazy" style="display:block;max-width:420px;width:100%;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.12);"></a>
+                        <div class="ns-test">
+                        <figure class="ns-test-nahled">
+                        <a href="#ke-stazeni"><img src="assets/img/nervova-soustava-clanek/ukazka-pracovni-list-test.webp" width="640" height="906" alt="Náhled testu o nervové soustavě k vytištění, deset otázek" loading="lazy" style="display:block;width:100%;height:auto;margin:0;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.12);"></a>
                         <figcaption class="blog-gallery-caption" style="margin-top:8px;">Test k vytištění z pracovního listu</figcaption>
                         </figure>
                         <ol>
@@ -823,6 +834,7 @@
                         <li style="margin-bottom:12px;">Seřaďte části reflexního oblouku: sval, receptor, mícha, dostředivý nerv, odstředivý nerv.</li>
                         <li style="margin-bottom:12px;">Který reflex je získaný (podmíněný)?<br>a) kýchání<br>b) sliny při pohledu na obrázek palačinek<br>c) vykopnutí nohy po klepnutí pod koleno</li>
                         </ol>
+                        </div>
                         <p><strong>Řešení:</strong> 1a, 2b, 3b, 4b, 5a, 6c, 7b, 8a, 9: receptor → dostředivý nerv → mícha → odstředivý nerv → sval, 10b.</p>
                         <h2>Nervová soustava v gamebooku</h2>
                         <p>V gamebooku <a href="dobrodruzstvi-cervene-krvinky.html">Dobrodružství červené krvinky</a> vypluje čtenář s Krvinkou přímo do mozku. Seznámí se s neuronem, který má axon dlouhý skoro metr, počítá neurony, aby signál dorazil tam, kam má, a luští sudoku z orgánů, které mu prozradí, kam pokračovat. Správný výpočet ho posune dál, chyba ho pošle zpátky. Nervová soustava je jedna z jedenácti soustav, kterými kniha provádí.</p>
