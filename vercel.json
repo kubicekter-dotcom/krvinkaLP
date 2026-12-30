@@ -79,6 +79,15 @@
   ],
   "headers": [
     {
+      "source": "/materialy/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/assets/img/(.*)",
       "headers": [
         {
