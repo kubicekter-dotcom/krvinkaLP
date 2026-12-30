@@ -270,6 +270,10 @@
           }
 
           /* Category Navigation */
+          /* Karty různé výšky: každý řádek začíná vlevo, bez děr v mřížce (1. potomek je navigace) */
+          @media (min-width: 768px) {
+            .ws-journal-page > .ws-journal-item:nth-child(even) { clear: left; }
+          }
           .krvinka-category-nav {
             border-bottom: 2px solid #eee;
             margin-bottom: 40px;
@@ -439,38 +443,6 @@
                             </a>
                         </div>
 
-                        <!-- Item - Krvinka a nejcennější vánoční dárek -->
-                        <div class="col-sm-6 ws-journal-item">
-                            <a href="pohadka-krvinka-a-nejcennejsi-vanocni-darek.html">
-                                <div class="ws-journal-image">
-                                    <figure>
-                                        <img loading="lazy" decoding="async" src="assets/img/Poh%C3%A1dky%20z%20krevn%C3%ADho%20%C5%99e%C4%8Di%C5%A1t%C4%9B/10_vanocni-darek/vanocni-darek-titulni.jpg" alt="Krvinka a nejcennější vánoční dárek">
-                                    </figure>
-                                </div>
-                                <div class="ws-journal-caption">
-                                    <h3>Krvinka a nejcennější vánoční dárek</h3>
-                                    <p>Na Štědrý večer se celá krevní rodina sejde u stromečku v plicích. Každý přinese ten nejcennější dárek, jenže nikdo nemá radost. Co se pokazilo?</p>
-                                </div>
-                                <span class="ws-journal-category">Pohádky</span>
-                            </a>
-                        </div>
-
-                        <!-- Item - Kalkulačka štědrovečerní žaludek -->
-                        <div class="col-sm-6 ws-journal-item">
-                            <a href="blog-kalkulacka-stedrovecerni-zaludek.html">
-                                <div class="ws-journal-image">
-                                    <figure>
-                                        <img loading="lazy" decoding="async" src="assets/img/Kalkulačky/stedrovecerni-zaludek.jpg" alt="Kalkulačka: Jak dlouho trávíš štědrovečerní večeři?">
-                                    </figure>
-                                </div>
-                                <div class="ws-journal-caption">
-                                    <h3>Kalkulačka: Jak dlouho trávíš štědrovečerní večeři?</h3>
-                                    <p>Kapr, salát a pár rohlíčků navrch. Nalož žaludku večeři a zjisti, v kolik hodin mu na Štědrý večer skončí směna.</p>
-                                </div>
-                                <span class="ws-journal-category">Kalkulačky</span>
-                            </a>
-                        </div>
-
                         <!-- Item - NETkonference Brno 2026 -->
                         <div class="col-sm-6 ws-journal-item">
                             <a href="blog-net-konference-brno-2026.html">
@@ -486,6 +458,23 @@
                                 <span class="ws-journal-category">Novinky</span>
                             </a>
                         </div>
+
+                        <!-- Item - Laboratoř Krvinky: DNA -->
+                        <div class="col-sm-6 ws-journal-item">
+                            <a href="blog-laborator-krvinky-dna.html">
+                                <div class="ws-journal-image">
+                                    <figure>
+                                        <img loading="lazy" decoding="async" src="assets/img/Laboratoř Krvinky/1000x1000_Pokus_DNA.jpg" alt="Laboratoř Krvinky: DNA, která jde vidět">
+                                    </figure>
+                                </div>
+                                <div class="ws-journal-caption">
+                                    <h3>Laboratoř Krvinky: DNA, která jde vidět</h3>
+                                    <p>Ukážeme si, jak lze doma vytáhnout DNA z buněk. Uvidíte ji vlastníma očima jako bílé chuchvalce. Jednoduchý pokus pro děti...</p>
+                                </div>
+                                <span class="ws-journal-category">Lab</span>
+                            </a>
+                        </div>
+
                         <!-- Item - Druhé místo v soutěži Inspirativní žena -->
                         <div class="col-sm-6 ws-journal-item">
                             <a href="blog-inspirativni-zena-druhe-misto.html">
@@ -517,6 +506,7 @@
                                 <span class="ws-journal-category">Novinky</span>
                             </a>
                         </div>
+
                         <!-- Item - Edufórum Praha 2026 -->
                         <div class="col-sm-6 ws-journal-item">
                             <a href="blog-eduforum-praha-2026.html">
@@ -532,6 +522,39 @@
                                 <span class="ws-journal-category">Novinky</span>
                             </a>
                         </div>
+
+                        <!-- Item - Kalkulačka červených krvinek -->
+                        <div class="col-sm-6 ws-journal-item">
+                            <a href="blog-kalkulacka-poctu-cervenych-krvinek.html">
+                                <div class="ws-journal-image">
+                                    <figure>
+                                        <img loading="lazy" decoding="async" src="assets/img/Kalkulačky/01_1000x1000_pocet_cervenych_krvinek.jpg" alt="Kalkulačka počtu červených krvinek">
+                                    </figure>
+                                </div>
+                                <div class="ws-journal-caption">
+                                    <h3>Kalkulačka: Kolik červených krvinek vyrobilo moje tělo?</h3>
+                                    <p>Vaše tělo je neuvěřitelná továrna. Každou sekundu v kostní dřeni vznikají miliony nových červených krvinek. Zjistěte, kolik jich vyrobilo právě to vaše...</p>
+                                </div>
+                                <span class="ws-journal-category">Kalkulačka</span>
+                            </a>
+                        </div>
+
+                        <!-- Item - Kalkulačka barvy očí -->
+                        <div class="col-sm-6 ws-journal-item">
+                            <a href="blog-kalkulacka-barvy-oci.html">
+                                <div class="ws-journal-image">
+                                    <figure>
+                                        <img loading="lazy" decoding="async" src="assets/img/Kalkulačky/barva očí/kalkulacka-barvy-oci-titulka.jpg" alt="Kalkulačka barvy očí: jakou barvu budou mít oči vašeho dítěte?">
+                                    </figure>
+                                </div>
+                                <div class="ws-journal-caption">
+                                    <h3>Kalkulačka barvy očí: jakou barvu budou mít oči vašeho dítěte?</h3>
+                                    <p>Zadejte barvy očí rodičů i prarodičů a zjistěte, s jakou pravděpodobností bude mít vaše dítě modré, zelené, hnědé nebo jiné oči.</p>
+                                </div>
+                                <span class="ws-journal-category">Kalkulačka</span>
+                            </a>
+                        </div>
+
                         <!-- Item - Kalkulačka pocení -->
                         <div class="col-sm-6 ws-journal-item">
                             <a href="blog-kalkulacka-poceni.html">
@@ -564,19 +587,35 @@
                             </a>
                         </div>
 
-                        <!-- Item - Kalkulačka barvy očí -->
+                        <!-- Item - Kalkulačka štědrovečerní žaludek -->
                         <div class="col-sm-6 ws-journal-item">
-                            <a href="blog-kalkulacka-barvy-oci.html">
+                            <a href="blog-kalkulacka-stedrovecerni-zaludek.html">
                                 <div class="ws-journal-image">
                                     <figure>
-                                        <img loading="lazy" decoding="async" src="assets/img/Kalkulačky/barva očí/kalkulacka-barvy-oci-titulka.jpg" alt="Kalkulačka barvy očí: jakou barvu budou mít oči vašeho dítěte?">
+                                        <img loading="lazy" decoding="async" src="assets/img/Kalkulačky/stedrovecerni-zaludek.jpg" alt="Kalkulačka: Jak dlouho trávíš štědrovečerní večeři?">
                                     </figure>
                                 </div>
                                 <div class="ws-journal-caption">
-                                    <h3>Kalkulačka barvy očí: jakou barvu budou mít oči vašeho dítěte?</h3>
-                                    <p>Zadejte barvy očí rodičů i prarodičů a zjistěte, s jakou pravděpodobností bude mít vaše dítě modré, zelené, hnědé nebo jiné oči.</p>
+                                    <h3>Kalkulačka: Jak dlouho trávíš štědrovečerní večeři?</h3>
+                                    <p>Kapr, salát a pár rohlíčků navrch. Nalož žaludku večeři a zjisti, v kolik hodin mu na Štědrý večer skončí směna.</p>
                                 </div>
-                                <span class="ws-journal-category">Kalkulačka</span>
+                                <span class="ws-journal-category">Kalkulačky</span>
+                            </a>
+                        </div>
+
+                        <!-- Item - Krvinka a nejcennější vánoční dárek -->
+                        <div class="col-sm-6 ws-journal-item">
+                            <a href="pohadka-krvinka-a-nejcennejsi-vanocni-darek.html">
+                                <div class="ws-journal-image">
+                                    <figure>
+                                        <img loading="lazy" decoding="async" src="assets/img/Poh%C3%A1dky%20z%20krevn%C3%ADho%20%C5%99e%C4%8Di%C5%A1t%C4%9B/10_vanocni-darek/vanocni-darek-titulni.jpg" alt="Krvinka a nejcennější vánoční dárek">
+                                    </figure>
+                                </div>
+                                <div class="ws-journal-caption">
+                                    <h3>Krvinka a nejcennější vánoční dárek</h3>
+                                    <p>Na Štědrý večer se celá krevní rodina sejde u stromečku v plicích. Každý přinese ten nejcennější dárek, jenže nikdo nemá radost. Co se pokazilo?</p>
+                                </div>
+                                <span class="ws-journal-category">Pohádky</span>
                             </a>
                         </div>
 
@@ -591,38 +630,6 @@
                                 <div class="ws-journal-caption">
                                     <h3>Kalkulačka: Jak dlouho by spermie cestovala po ČR?</h3>
                                     <p>Spermie patří k nejrychlejším buňkám v lidském těle. Ale jak by si vedla na silnicích České republiky? Zjistěte, za jak dlouho by dojela z Prahy do Brna...</p>
-                                </div>
-                                <span class="ws-journal-category">Kalkulačka</span>
-                            </a>
-                        </div>
-
-                        <!-- Item - Laboratoř Krvinky: DNA -->
-                        <div class="col-sm-6 ws-journal-item">
-                            <a href="blog-laborator-krvinky-dna.html">
-                                <div class="ws-journal-image">
-                                    <figure>
-                                        <img loading="lazy" decoding="async" src="assets/img/Laboratoř Krvinky/1000x1000_Pokus_DNA.jpg" alt="Laboratoř Krvinky: DNA, která jde vidět">
-                                    </figure>
-                                </div>
-                                <div class="ws-journal-caption">
-                                    <h3>Laboratoř Krvinky: DNA, která jde vidět</h3>
-                                    <p>Ukážeme si, jak lze doma vytáhnout DNA z buněk. Uvidíte ji vlastníma očima jako bílé chuchvalce. Jednoduchý pokus pro děti...</p>
-                                </div>
-                                <span class="ws-journal-category">Lab</span>
-                            </a>
-                        </div>
-
-                        <!-- Item - Kalkulačka červených krvinek -->
-                        <div class="col-sm-6 ws-journal-item">
-                            <a href="blog-kalkulacka-poctu-cervenych-krvinek.html">
-                                <div class="ws-journal-image">
-                                    <figure>
-                                        <img loading="lazy" decoding="async" src="assets/img/Kalkulačky/01_1000x1000_pocet_cervenych_krvinek.jpg" alt="Kalkulačka počtu červených krvinek">
-                                    </figure>
-                                </div>
-                                <div class="ws-journal-caption">
-                                    <h3>Kalkulačka: Kolik červených krvinek vyrobilo moje tělo?</h3>
-                                    <p>Vaše tělo je neuvěřitelná továrna. Každou sekundu v kostní dřeni vznikají miliony nových červených krvinek. Zjistěte, kolik jich vyrobilo právě to vaše...</p>
                                 </div>
                                 <span class="ws-journal-category">Kalkulačka</span>
                             </a>
